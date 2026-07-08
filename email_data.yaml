@@ -1,0 +1,6 @@
+SENDER: 'Trinity'
+RECIPIENTS: 'neo@gmail.com'
+SUBJECT: 'knock! knock!'
+MESSAGE: 'Follow the white rabbit...'
+ATTACHMENTS: 
+# ATTACHMENTS: ['attachment1.txt', 'attachment2.txt']
