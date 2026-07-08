@@ -1,0 +1,42 @@
+name: Sync to NTT-EU-IT
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ntt-eu-it-sync:
+  # Controlla se il messaggio del commit inizia con "[sync]" o "[SYNC]"
+    if: startsWith(github.event.head_commit.message, '[sync]') || startsWith(github.event.head_commit.message, '[SYNC]')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout GitHub repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      
+      # Delete .git folder
+      - name: Preparing files to be uploaded
+        run: |
+          rm -rf .git
+
+      - name: Push to NTT-EU-IT
+        run: |
+
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add .
+          git commit -m "Pushed from GitHub Action"
+
+          git branch -M main
+          git remote add target https://${{ secrets.NTT_EU_IT_USERNAME }}:${{ secrets.NTT_EU_IT_TOKEN }}@github.com/NTT-EU-IT/${{ github.event.repository.name }}
+          git push target main --force

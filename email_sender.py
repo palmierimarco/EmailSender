@@ -10,7 +10,7 @@ EMAIL_PASSWORD="google-app-password"
 
 - create a email_data.yaml file in the same directory with the following content:
 SENDER: str
-RECIPIENTS: str or 'str1, str2, ...'
+RECIPIENTS: str or 'str1,str2,...'
 SUBJECT: str
 MESSAGE: str
 ATTACHMENTS: list or empty

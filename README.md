@@ -6,6 +6,7 @@ This Python script allows you to send emails with attachments using a Gmail acco
 
 - Python 3.12
 - pip
+- Google account with app-password enabled
 
 ## Installation
 
@@ -25,36 +26,26 @@ This Python script allows you to send emails with attachments using a Gmail acco
 1. **Configure credentials**  
    Copy `sample.env` to `.env` and update with your Gmail address and [Google App Password](https://support.google.com/accounts/answer/185833):
    ```
-   Account="your_email@gmail.com"
-   Password="your_app_password"
+   EMAIL_ACCOUNT="your_email@gmail.com"
+   EMAIL_PASSWORD="google-app-password"
    ```
 
 2. **Edit email details**  
-   In [`EmailSender.py`](EmailSender.py), update:
-   - `From`: Sender name
-   - `Recipients`: Comma-separated recipient emails
-   - `Subject`: Email subject
-   - `Message`: Email body
-   - `Attachments`: List of file paths to attach
+   In [`email_data.yaml`](email_data.yaml), update:
+   - `SENDER`: sender name
+   - `RECIPIENTS`: comma-separated recipient emails, es: `email_1@example.com,email_2@example.com`
+   - `SUBJECT`: email subject
+   - `MESSAGE`: email body
+   - `ATTACHMENTS`: leave blank or list of files to attach, es: `['attachment1.txt', 'attachment2.txt']`
 
 ## Usage
 
 Run the script:
 ```sh
-python EmailSender.py
-```
-
-## Example
-
-```python
-From = "Sender Name"
-Recipients = "mail1@example.com, mail2@example.com"
-Subject = "Test Mail"
-Message = "Mail message"
-Attachments = ["attachment1.txt", "attachment2.txt"]
+python email_sender.py
 ```
 
 ## Notes
 
-- Make sure attachments exist in the script directory.
-- The script will exit if `.env` is missing or credentials are incorrect.
+- Make sure attachments exist in the script root directory.
+- You can use `.env` file or environment variables `$EMAIL_ACCOUNT` and `$EMAIL_ACCOUNT`
