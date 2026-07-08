@@ -42,8 +42,10 @@ def load_credentials(file):
         mail_account = mail_credentials.get('EMAIL_ACCOUNT')
         mail_password = mail_credentials.get('EMAIL_PASSWORD')
     else:
-        print("Error: .env file not found or EMAIL_ACCOUNT"
-              " and EMAIL_PASSWORD not set in environment variables.")
+        print(
+            'Error: .env file not found or EMAIL_ACCOUNT'
+            ' and EMAIL_PASSWORD not set in environment variables.'
+        )
         sys.exit(1)
     return mail_account, mail_password
 
